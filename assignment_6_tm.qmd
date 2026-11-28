@@ -238,6 +238,38 @@ wordcloud(
 ```
 
 The word cloud visualizes the frequency of positive words identified by the BING lexicon. Larger words indicate higher frequencies, providing an intuitive representation of positive language in Emma.
+
+
+#### Comparison of the Three Sentiment Lexicons
+
+```{r}
+sentiment_summary <- bind_rows(
+  NRC = nrc_counts,
+  AFINN = afinn_counts,
+  BING = bing_counts,
+  .id = "Lexicon"
+) %>%
+  group_by(Lexicon) %>%
+  summarise(
+    Unique_Words = n(),
+    Total_Frequency = sum(n),
+    Most_Frequent_Word = word[which.max(n)],
+    Highest_Frequency = max(n),
+    .groups = "drop"
+  )
+
+knitr::kable(sentiment_summary)
+```
+
+The summary table compares the three sentiment lexicons based on the number of unique frequent words, total word frequency, and the most frequently occurring word. Although all three lexicons analyze positive language, their classification methods differ, which may lead to different results.
+
+#### Conclusion
+
+This analysis explores joyful and positive language in Jane Austen's Emma using three sentiment lexicons: NRC, AFINN, and BING. The NRC lexicon focuses on joy, AFINN identifies positive words through numerical sentiment scores, and BING uses a binary sentiment classification.
+
+The bar charts and word clouds provide complementary ways to visualize frequently occurring positive words. Words such as "good," "hope," and "love" identified by NRC illustrate the presence of positive language in the novel.
+
+However, dictionary-based sentiment analysis does not fully capture context, sarcasm, or negation. Therefore, the results should be interpreted as patterns of word usage rather than a complete measure of the emotional tone of the novel.
 4.  **Push to GitHub**
 
     - Push your complete rendred qmd (`.html` file) to a **GitHub repository**.

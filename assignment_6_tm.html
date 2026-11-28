@@ -2578,7 +2578,78 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>The word cloud visualizes the frequency of positive words identified by the BING lexicon. Larger words indicate higher frequencies, providing an intuitive representation of positive language in Emma. 4. <strong>Push to GitHub</strong></p>
+<p>The word cloud visualizes the frequency of positive words identified by the BING lexicon. Larger words indicate higher frequencies, providing an intuitive representation of positive language in Emma.</p>
+</section>
+<section id="comparison-of-the-three-sentiment-lexicons" class="level4">
+<h4 class="anchored" data-anchor-id="comparison-of-the-three-sentiment-lexicons">Comparison of the Three Sentiment Lexicons</h4>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sentiment_summary <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">NRC =</span> nrc_counts,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">AFINN =</span> afinn_counts,</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">BING =</span> bing_counts,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">&quot;Lexicon&quot;</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Lexicon) <span class="sc">%&gt;%</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Unique_Words =</span> <span class="fu">n</span>(),</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Total_Frequency =</span> <span class="fu">sum</span>(n),</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">Most_Frequent_Word =</span> word[<span class="fu">which.max</span>(n)],</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">Highest_Frequency =</span> <span class="fu">max</span>(n),</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(sentiment_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 17%">
+<col style="width: 21%">
+<col style="width: 25%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lexicon</th>
+<th style="text-align: right;">Unique_Words</th>
+<th style="text-align: right;">Total_Frequency</th>
+<th style="text-align: left;">Most_Frequent_Word</th>
+<th style="text-align: right;">Highest_Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AFINN</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2866</td>
+<td style="text-align: left;">good</td>
+<td style="text-align: right;">359</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BING</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2572</td>
+<td style="text-align: left;">well</td>
+<td style="text-align: right;">401</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NRC</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1832</td>
+<td style="text-align: left;">good</td>
+<td style="text-align: right;">359</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The summary table compares the three sentiment lexicons based on the number of unique frequent words, total word frequency, and the most frequently occurring word. Although all three lexicons analyze positive language, their classification methods differ, which may lead to different results.</p>
+</section>
+<section id="conclusion" class="level4">
+<h4 class="anchored" data-anchor-id="conclusion">Conclusion</h4>
+<p>This analysis explores joyful and positive language in Jane Austen’s Emma using three sentiment lexicons: NRC, AFINN, and BING. The NRC lexicon focuses on joy, AFINN identifies positive words through numerical sentiment scores, and BING uses a binary sentiment classification.</p>
+<p>The bar charts and word clouds provide complementary ways to visualize frequently occurring positive words. Words such as “good,” “hope,” and “love” identified by NRC illustrate the presence of positive language in the novel.</p>
+<p>However, dictionary-based sentiment analysis does not fully capture context, sarcasm, or negation. Therefore, the results should be interpreted as patterns of word usage rather than a complete measure of the emotional tone of the novel. 4. <strong>Push to GitHub</strong></p>
 <pre><code>- Push your complete rendred qmd (`.html` file) to a **GitHub repository**.
 
 - Your file should include:
