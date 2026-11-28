@@ -87,7 +87,56 @@ The unnest_tokens() function converts each line of text into individual words, w
       - Count word frequency.
       - Filter for frequently occurring words (`n > 50`).
       - Visualize using a **bar chart** (`ggplot2`) and a **word cloud** (`wordcloud`).
+#### NRC Sentiment Analysis
 
+```{r}
+nrc_joy <- get_sentiments("nrc") %>%
+  filter(sentiment == "joy")
+
+nrc_counts <- emma_words %>%
+  inner_join(nrc_joy, by = "word") %>%
+  count(word, sort = TRUE) %>%
+  filter(n > 50)
+
+nrc_counts
+```
+
+
+The NRC lexicon classifies words into different emotional categories. Here, we select words associated with joy and join them with the tokenized text of Emma. We then count their frequencies and retain only words that appear more than 50 times.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+ggplot(nrc_counts, aes(x = reorder(word, n), y = n)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(
+    title = "Frequent Joyful Words in Emma (NRC)",
+    x = "Word",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+```
+
+The bar chart displays the most frequently occurring joyful words in Emma. The words are ordered by frequency, making it easier to compare their relative usage.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+set.seed(123)
+
+wordcloud(
+  words = nrc_counts$word,
+  freq = nrc_counts$n,
+  min.freq = 51,
+  random.order = FALSE,
+  colors = brewer.pal(8, "Dark2")
+)
+```
+
+The word cloud provides another way to visualize joyful language in Emma. Larger words represent higher frequencies, allowing readers to quickly identify the most common joyful terms.
 4.  **Push to GitHub**
 
     - Push your complete rendred qmd (`.html` file) to a **GitHub repository**.
