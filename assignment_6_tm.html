@@ -2322,22 +2322,43 @@ vertical-align: -.125em;
 </div>
 <p>The austen_books() function loads Jane Austen’s novels into a tidy data frame. The data are grouped by book, and row_number() assigns a line number to each line of text. Regular expressions are used to identify chapter headings, while cumsum() creates sequential chapter numbers within each book. 2. <strong>Tokenization</strong></p>
 <pre><code>- Use `unnest_tokens()` to tokenize text into individual words.</code></pre>
-<ol start="3" type="1">
-<li><p><strong>Sentiment Analysis</strong></p>
-<ul>
-<li><p>Filter joy/positive words from <strong>each</strong> of the three sentiment lexicons:</p>
-<ul>
-<li><code>nrc</code> (joy)</li>
-<li><code>afinn</code> (positive scores ≥ 1)</li>
-<li><code>bing</code> (positive)</li>
-</ul></li>
-<li><p>Join each with <em>Emma</em>’s text and:</p>
-<ul>
-<li>Count word frequency.</li>
-<li>Filter for frequently occurring words (<code>n &gt; 50</code>).</li>
-<li>Visualize using a <strong>bar chart</strong> (<code>ggplot2</code>) and a <strong>word cloud</strong> (<code>wordcloud</code>).</li>
-</ul></li>
-</ul></li>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tidy_books <span class="ot">&lt;-</span> original_books <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest_tokens</span>(word, text)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>emma_words <span class="ot">&lt;-</span> tidy_books <span class="sc">%&gt;%</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(book <span class="sc">==</span> <span class="st">&quot;Emma&quot;</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(emma_words, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 4
+   book  linenumber chapter word     
+   &lt;fct&gt;      &lt;int&gt;   &lt;int&gt; &lt;chr&gt;    
+ 1 Emma           1       0 emma     
+ 2 Emma           3       0 by       
+ 3 Emma           3       0 jane     
+ 4 Emma           3       0 austen   
+ 5 Emma           8       0 volume   
+ 6 Emma           8       0 i        
+ 7 Emma          12       1 chapter  
+ 8 Emma          12       1 i        
+ 9 Emma          15       1 emma     
+10 Emma          15       1 woodhouse</code></pre>
+</div>
+</div>
+<p>The unnest_tokens() function converts each line of text into individual words, with one word per row. It also converts words to lowercase and removes punctuation. The filter() function then selects only words from Emma, which will be used for sentiment analysis with the NRC, AFINN, and BING lexicons. 3. <strong>Sentiment Analysis</strong></p>
+<pre><code>- Filter joy/positive words from **each** of the three sentiment lexicons:
+
+  - `nrc` (joy)
+  - `afinn` (positive scores ≥ 1)
+  - `bing` (positive)
+
+- Join each with *Emma*&#39;s text and:
+
+  - Count word frequency.
+  - Filter for frequently occurring words (`n &gt; 50`).
+  - Visualize using a **bar chart** (`ggplot2`) and a **word cloud** (`wordcloud`).</code></pre>
+<ol start="4" type="1">
 <li><p><strong>Push to GitHub</strong></p>
 <ul>
 <li><p>Push your complete rendred qmd (<code>.html</code> file) to a <strong>GitHub repository</strong>.</p></li>

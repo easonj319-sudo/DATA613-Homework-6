@@ -63,7 +63,17 @@ The austen_books() function loads Jane Austen's novels into a tidy data frame. T
 2.  **Tokenization**
 
     - Use `unnest_tokens()` to tokenize text into individual words.
+```{r}
+tidy_books <- original_books %>%
+  unnest_tokens(word, text)
 
+emma_words <- tidy_books %>%
+  filter(book == "Emma")
+
+head(emma_words, 10)
+```
+
+The unnest_tokens() function converts each line of text into individual words, with one word per row. It also converts words to lowercase and removes punctuation. The filter() function then selects only words from Emma, which will be used for sentiment analysis with the NRC, AFINN, and BING lexicons.
 3.  **Sentiment Analysis**
 
     - Filter joy/positive words from **each** of the three sentiment lexicons:
