@@ -44,7 +44,22 @@ Use the **`tidytext`** package and three different **sentiment lexicons** (`nrc`
     - Load the `austen_books()` dataset from the **`janeaustenr`** package.
     - Group by book and detect chapter boundaries using regex.
     - Create `linenumber` and `chapter` columns.
+```{r}
+original_books <- austen_books() %>%
+  group_by(book) %>%
+  mutate(
+    linenumber = row_number(),
+    chapter = cumsum(str_detect(
+      text, regex("^chapter [\\divxlc]+",
+                  ignore_case = TRUE)
+    ))
+  ) %>%
+  ungroup()
 
+head(original_books, 10)
+```
+
+The austen_books() function loads Jane Austen's novels into a tidy data frame. The data are grouped by book, and row_number() assigns a line number to each line of text. Regular expressions are used to identify chapter headings, while cumsum() creates sequential chapter numbers within each book.
 2.  **Tokenization**
 
     - Use `unnest_tokens()` to tokenize text into individual words.

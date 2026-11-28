@@ -2290,10 +2290,39 @@ vertical-align: -.125em;
 <li>Group by book and detect chapter boundaries using regex.</li>
 <li>Create <code>linenumber</code> and <code>chapter</code> columns.</li>
 </ul></li>
-<li><p><strong>Tokenization</strong></p>
-<ul>
-<li>Use <code>unnest_tokens()</code> to tokenize text into individual words.</li>
-</ul></li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>original_books <span class="ot">&lt;-</span> <span class="fu">austen_books</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(book) <span class="sc">%&gt;%</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">linenumber =</span> <span class="fu">row_number</span>(),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">chapter =</span> <span class="fu">cumsum</span>(<span class="fu">str_detect</span>(</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>      text, <span class="fu">regex</span>(<span class="st">&quot;^chapter [</span><span class="sc">\\</span><span class="st">divxlc]+&quot;</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">ignore_case =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(original_books, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 4
+   text                    book                linenumber chapter
+   &lt;chr&gt;                   &lt;fct&gt;                    &lt;int&gt;   &lt;int&gt;
+ 1 &quot;SENSE AND SENSIBILITY&quot; Sense &amp; Sensibility          1       0
+ 2 &quot;&quot;                      Sense &amp; Sensibility          2       0
+ 3 &quot;by Jane Austen&quot;        Sense &amp; Sensibility          3       0
+ 4 &quot;&quot;                      Sense &amp; Sensibility          4       0
+ 5 &quot;(1811)&quot;                Sense &amp; Sensibility          5       0
+ 6 &quot;&quot;                      Sense &amp; Sensibility          6       0
+ 7 &quot;&quot;                      Sense &amp; Sensibility          7       0
+ 8 &quot;&quot;                      Sense &amp; Sensibility          8       0
+ 9 &quot;&quot;                      Sense &amp; Sensibility          9       0
+10 &quot;CHAPTER 1&quot;             Sense &amp; Sensibility         10       1</code></pre>
+</div>
+</div>
+<p>The austen_books() function loads Jane Austen’s novels into a tidy data frame. The data are grouped by book, and row_number() assigns a line number to each line of text. Regular expressions are used to identify chapter headings, while cumsum() creates sequential chapter numbers within each book. 2. <strong>Tokenization</strong></p>
+<pre><code>- Use `unnest_tokens()` to tokenize text into individual words.</code></pre>
+<ol start="3" type="1">
 <li><p><strong>Sentiment Analysis</strong></p>
 <ul>
 <li><p>Filter joy/positive words from <strong>each</strong> of the three sentiment lexicons:</p>
