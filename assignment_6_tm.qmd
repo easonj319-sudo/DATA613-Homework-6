@@ -137,6 +137,57 @@ wordcloud(
 ```
 
 The word cloud provides another way to visualize joyful language in Emma. Larger words represent higher frequencies, allowing readers to quickly identify the most common joyful terms.
+
+#### AFINN Sentiment Analysis
+
+```{r}
+afinn_positive <- get_sentiments("afinn") %>%
+  filter(value >= 1)
+
+afinn_counts <- emma_words %>%
+  inner_join(afinn_positive, by = "word") %>%
+  count(word, sort = TRUE) %>%
+  filter(n > 50)
+
+afinn_counts
+```
+
+The AFINN lexicon assigns numeric sentiment scores to words. Positive words are identified by keeping words with a score of 1 or greater. These words are then joined with the Emma text, counted by frequency, and filtered to retain only the most frequent positive terms.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+ggplot(afinn_counts, aes(x = reorder(word, n), y = n)) +
+  geom_col(fill = "darkgreen") +
+  coord_flip() +
+  labs(
+    title = "Frequent Positive Words in Emma (AFINN)",
+    x = "Word",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+```
+
+The bar chart shows the most common positive words in Emma based on the AFINN lexicon. Ordering the words by frequency makes it easier to compare the relative importance of each positive term.
+
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+set.seed(123)
+
+wordcloud(
+  words = afinn_counts$word,
+  freq = afinn_counts$n,
+  min.freq = 51,
+  random.order = FALSE,
+  colors = brewer.pal(8, "Set1")
+)
+```
+
+The word cloud provides a visual summary of the most frequent positive words identified by the AFINN lexicon. Words that appear more often in Emma are displayed in a larger size.
 4.  **Push to GitHub**
 
     - Push your complete rendred qmd (`.html` file) to a **GitHub repository**.
