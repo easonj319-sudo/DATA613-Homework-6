@@ -188,6 +188,56 @@ wordcloud(
 ```
 
 The word cloud provides a visual summary of the most frequent positive words identified by the AFINN lexicon. Words that appear more often in Emma are displayed in a larger size.
+
+#### BING Sentiment Analysis
+
+```{r}
+bing_positive <- get_sentiments("bing") %>%
+  filter(sentiment == "positive")
+
+bing_counts <- emma_words %>%
+  inner_join(bing_positive, by = "word") %>%
+  count(word, sort = TRUE) %>%
+  filter(n > 50)
+
+bing_counts
+```
+
+The BING lexicon classifies words as either positive or negative. We select positive words and join them with the tokenized text of Emma. Word frequencies are calculated, and only words occurring more than 50 times are retained for visualization.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+ggplot(bing_counts, aes(x = reorder(word, n), y = n)) +
+  geom_col(fill = "darkorange") +
+  coord_flip() +
+  labs(
+    title = "Frequent Positive Words in Emma (BING)",
+    x = "Word",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+```
+
+The bar chart displays the most frequent positive words identified by the BING lexicon. The words are ordered by frequency to highlight the most commonly used positive terms in Emma.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+set.seed(123)
+
+wordcloud(
+  words = bing_counts$word,
+  freq = bing_counts$n,
+  min.freq = 51,
+  random.order = FALSE,
+  colors = brewer.pal(8, "Set2")
+)
+```
+
+The word cloud visualizes the frequency of positive words identified by the BING lexicon. Larger words indicate higher frequencies, providing an intuitive representation of positive language in Emma.
 4.  **Push to GitHub**
 
     - Push your complete rendred qmd (`.html` file) to a **GitHub repository**.
